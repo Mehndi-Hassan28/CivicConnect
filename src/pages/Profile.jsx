@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { collection, getDocs, query, where } from "firebase/firestore";
+import { collection, query, where, onSnapshot } from "firebase/firestore";
 import { db } from "../services/firebase";
 import Layout from "../components/Layout";
 import { useAuth } from "../context/AuthContext";
@@ -20,30 +20,23 @@ export default function Profile() {
       return;
     }
 
-    let isMounted = true;
     setDataLoading(true);
 
-    const fetchIssues = async () => {
-      try {
-        const issuesRef = collection(db, "issues");
-        const q = query(issuesRef, where("userId", "==", user.uid));
-        const snapshot = await getDocs(q);
-        const data = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
-        if (isMounted) setIssues(data);
-      } catch {
-        if (isMounted) setIssues([]);
-      } finally {
-        if (isMounted) {
-          setDataLoading(false);
-          setFetched(true);
-        }
-      }
-    };
-
-    fetchIssues();
+    const issuesRef = collection(db, "issues");
+    const q = query(issuesRef, where("userId", "==", user.uid));
+    
+    const unsubscribe = onSnapshot(q, (snapshot) => {
+      const data = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+      setIssues(data);
+      setDataLoading(false);
+      setFetched(true);
+    }, () => {
+      setDataLoading(false);
+      setFetched(true);
+    });
 
     return () => {
-      isMounted = false;
+      unsubscribe();
     };
   }, [user, authLoading]);
 

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { collection, getDocs, orderBy, query, where } from "firebase/firestore";
+import { collection, orderBy, query, where, onSnapshot } from "firebase/firestore";
 import { db } from "../services/firebase";
 import { useAuth } from "../context/AuthContext";
 import Layout from "../components/Layout";
@@ -28,7 +28,6 @@ import {
   Line,
   CartesianGrid,
 } from "recharts";
-
 const cardColorStyles = {
   blue: "bg-blue-50 text-blue-700",
   amber: "bg-amber-50 text-amber-700",
@@ -98,30 +97,19 @@ export default function Dashboard() {
       return;
     }
 
-    let isMounted = true;
-
-    const fetchIssues = async () => {
-      try {
-        const issuesRef = collection(db, "issues");
-        const q = query(issuesRef, where("userId", "==", user.uid), orderBy("createdAt", "desc"));
-        const snapshot = await getDocs(q);
-        const data = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
-        if (isMounted) {
-          setIssues(data);
-        }
-      } catch (err) {
-        console.error("Error fetching issues:", err);
-      } finally {
-        if (isMounted) {
-          setLoading(false);
-        }
-      }
-    };
-
-    fetchIssues();
+    const issuesRef = collection(db, "issues");
+    const q = query(issuesRef, where("userId", "==", user.uid), orderBy("createdAt", "desc"));
+    
+    const unsubscribe = onSnapshot(q, (snapshot) => {
+      const data = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+      setIssues(data);
+      setLoading(false);
+    }, () => {
+      setLoading(false);
+    });
 
     return () => {
-      isMounted = false;
+      unsubscribe();
     };
   }, [user, authLoading, navigate]);
 

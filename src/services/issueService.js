@@ -1,4 +1,4 @@
-import { collection, addDoc, query, where, getDocs, orderBy, serverTimestamp, onSnapshot } from "firebase/firestore";
+import { collection, addDoc, query, where, getDocs, orderBy, serverTimestamp, onSnapshot, doc, updateDoc } from "firebase/firestore";
 import { db, auth } from "./firebase";
 
 const issuesRef = collection(db, "issues");
@@ -59,4 +59,9 @@ export const subscribeToGeoIssues = (callback) => {
       .filter((issue) => issue.latitude != null && issue.longitude != null);
     callback(data);
   });
+};
+
+export const updateIssueStatus = async (id, status) => {
+  const docRef = doc(db, "issues", id);
+  await updateDoc(docRef, { status });
 };

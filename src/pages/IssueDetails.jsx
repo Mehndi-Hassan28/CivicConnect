@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { doc, getDoc } from "firebase/firestore";
+import { doc, onSnapshot } from "firebase/firestore";
 import { db } from "../services/firebase";
 import Layout from "../components/Layout";
 
@@ -12,24 +12,23 @@ export default function IssueDetails() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    const fetchIssue = async () => {
-      try {
-        const docRef = doc(db, "issues", id);
-        const snapshot = await getDoc(docRef);
-
-        if (snapshot.exists()) {
-          setIssue({ id: snapshot.id, ...snapshot.data() });
-        } else {
-          setIssue(null);
-        }
-      } catch {
-        setError("Failed to load issue details.");
-      } finally {
-        setLoading(false);
+    const docRef = doc(db, "issues", id);
+    
+    const unsubscribe = onSnapshot(docRef, (snapshot) => {
+      if (snapshot.exists()) {
+        setIssue({ id: snapshot.id, ...snapshot.data() });
+      } else {
+        setIssue(null);
       }
-    };
+      setLoading(false);
+    }, () => {
+      setError("Failed to load issue details.");
+      setLoading(false);
+    });
 
-    fetchIssue();
+    return () => {
+      unsubscribe();
+    };
   }, [id]);
 
   const formatDate = (value) => {

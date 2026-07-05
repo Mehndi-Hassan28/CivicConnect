@@ -21,6 +21,9 @@ const navLinks = [
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const { user, logout } = useAuth();
+  const linksToRender = user
+    ? [...navLinks, { name: "Admin", path: "/admin" }]
+    : navLinks;
   const [scrolled, setScrolled] = useState(
     () => typeof window !== "undefined" && window.scrollY > 8
   );
@@ -78,7 +81,7 @@ function Navbar() {
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Primary navigation" role="navigation">
-          {navLinks.map((link) => (
+          {linksToRender.map((link) => (
             <Link
               key={link.name}
               to={link.path}
@@ -156,7 +159,7 @@ function Navbar() {
         }`}
       >
         <div className="flex flex-col gap-1 px-4 py-4">
-          {navLinks.map((link) => (
+          {linksToRender.map((link) => (
             <Link
               key={link.name}
               to={link.path}

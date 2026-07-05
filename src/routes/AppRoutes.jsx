@@ -13,7 +13,7 @@ const IssueDetails = lazy(() => import("../pages/IssueDetails"));
 const Profile = lazy(() => import("../pages/Profile"));
 const About = lazy(() => import("../pages/About"));
 const NotFound = lazy(() => import("../pages/NotFound"));
-const AdminDashboard = lazy(() => import("../admin/pages/AdminDashboard"));
+const Admin = lazy(() => import("../pages/Admin"));
 const LiveMap = lazy(() => import("../pages/LiveMap"));
 
 // Premium Loading Spinner Fallback
@@ -82,7 +82,7 @@ function AppRoutes() {
           path="/admin"
           element={
             <ProtectedRoute>
-              <AdminDashboard />
+              <Admin />
             </ProtectedRoute>
           }
         />

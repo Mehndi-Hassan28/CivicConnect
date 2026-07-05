@@ -2,6 +2,7 @@ import { useState } from "react";
 import Layout from "../components/Layout";
 import { useToast } from "../context/ToastContext";
 import { signup } from "../services/auth";
+import { getFriendlyAuthErrorMessage } from "../utils/authErrors";
 
 function Signup() {
   const { showToast } = useToast();
@@ -41,8 +42,9 @@ function Signup() {
       setConfirmPassword("");
       showToast("Account created successfully", "success");
     } catch (err) {
-      setError(err.message || "Signup failed.");
-      showToast(err.message || "Signup failed", "error");
+      const msg = getFriendlyAuthErrorMessage(err);
+      setError(msg);
+      showToast(msg, "error");
     } finally {
       setLoading(false);
     }

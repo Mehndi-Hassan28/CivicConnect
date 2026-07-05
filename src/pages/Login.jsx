@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import Layout from "../components/Layout";
 import { useToast } from "../context/ToastContext";
 import { login } from "../services/auth";
+import { getFriendlyAuthErrorMessage } from "../utils/authErrors";
 
 function Login() {
   const navigate = useNavigate();
@@ -32,8 +33,9 @@ function Login() {
       showToast("Login successful", "success");
       navigate("/dashboard", { replace: true });
     } catch (err) {
-      setError(err.message || "Login failed.");
-      showToast(err.message || "Login failed", "error");
+      const msg = getFriendlyAuthErrorMessage(err);
+      setError(msg);
+      showToast(msg, "error");
     } finally {
       setLoading(false);
     }
