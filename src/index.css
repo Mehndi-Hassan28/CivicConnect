@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+/* ─── Base Typography ────────────────────────────────────── */
+body {
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* ─── Keyframes ─────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes skeletonShimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+/* ─── Page Entry Animation ───────────────────────────────── */
+.animate-fade-in-up {
+  animation: fadeInUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ─── Glassmorphism Cards ────────────────────────────────── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04),
+              inset 0 1px 1px rgba(255, 255, 255, 0.85) !important;
+}
+
+.glass-card-dark {
+  background: rgba(15, 23, 42, 0.85) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35) !important;
+}
+
+/* ─── Premium Inputs ─────────────────────────────────────── */
+.premium-input {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  background: rgba(255, 255, 255, 0.85) !important;
+  border: 1.5px solid rgba(226, 232, 240, 0.9) !important;
+  border-radius: 0.75rem !important;
+  outline: none !important;
+  padding: 0.6rem 0.9rem !important;
+  font-size: 0.875rem !important;
+  color: #1e293b !important;
+  width: 100%;
+}
+
+.premium-input::placeholder {
+  color: #94a3b8 !important;
+}
+
+.premium-input:focus {
+  background: #ffffff !important;
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* ─── Premium Buttons ────────────────────────────────────── */
+.premium-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%) !important;
+  box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.32) !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  cursor: pointer;
+}
+
+.premium-btn-primary:hover {
+  background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 100%) !important;
+  box-shadow: 0 6px 22px 0 rgba(37, 99, 235, 0.42) !important;
+  transform: translateY(-2px) !important;
+}
+
+.premium-btn-primary:active {
+  transform: translateY(0px) !important;
+}
+
+.premium-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: rgba(255, 255, 255, 0.75) !important;
+  border: 1.5px solid rgba(37, 99, 235, 0.25) !important;
+  color: #1d4ed8 !important;
+  backdrop-filter: blur(12px) !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  cursor: pointer;
+}
+
+.premium-btn-secondary:hover {
+  background: #ffffff !important;
+  border-color: #2563eb !important;
+  box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.12) !important;
+  transform: translateY(-2px) !important;
+}
+
+.premium-btn-secondary:active {
+  transform: translateY(0px) !important;
+}
+
+/* Danger variant */
+.premium-btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%) !important;
+  box-shadow: 0 4px 14px 0 rgba(220, 38, 38, 0.28) !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  cursor: pointer;
+  color: white !important;
+}
+
+.premium-btn-danger:hover {
+  background: linear-gradient(135deg, #991b1b 0%, #b91c1c 100%) !important;
+  box-shadow: 0 6px 22px 0 rgba(220, 38, 38, 0.38) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* ─── Skeleton Loader ────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(90deg, #e2e8f0 25%, #f0f4f8 50%, #e2e8f0 75%);
+  background-size: 400px 100%;
+  animation: skeletonShimmer 1.4s ease-in-out infinite;
+  border-radius: 0.5rem;
+}
+
+/* ─── Focus-visible (Accessibility) ─────────────────────── */
+:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+  border-radius: 0.4rem;
+}
+
+/* ─── Reduced Motion Support ─────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-up,
+  .skeleton,
+  .premium-btn-primary,
+  .premium-btn-secondary,
+  .premium-btn-danger,
+  .premium-input,
+  .glass-card {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
