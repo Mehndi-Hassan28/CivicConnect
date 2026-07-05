@@ -24,13 +24,25 @@ export default defineConfig({
 
     rollupOptions: {
       output: {
-        // Manual code-splitting for heavy vendor libraries
-        manualChunks: {
-          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
-          'vendor-firebase': ['firebase/app', 'firebase/auth', 'firebase/firestore', 'firebase/storage'],
-          'vendor-maps': ['leaflet', 'react-leaflet'],
-          'vendor-charts': ['recharts'],
-          'vendor-icons': ['react-icons'],
+        // Manual code-splitting handled via function for Vite 8, Rollup 4, and Vercel compatibility
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            if (id.includes('react') || id.includes('react-dom') || id.includes('react-router-dom')) {
+              return 'vendor-react';
+            }
+            if (id.includes('firebase')) {
+              return 'vendor-firebase';
+            }
+            if (id.includes('leaflet') || id.includes('react-leaflet')) {
+              return 'vendor-maps';
+            }
+            if (id.includes('recharts')) {
+              return 'vendor-charts';
+            }
+            if (id.includes('react-icons')) {
+              return 'vendor-icons';
+            }
+          }
         },
       },
     },
@@ -42,7 +54,7 @@ export default defineConfig({
     minify: 'esbuild',
   },
 
-  // Optimise dev startup by pre-bundling heavy deps
+  // Optimize dev startup by pre-bundling heavy deps
   optimizeDeps: {
     include: [
       'react',
